@@ -1,6 +1,6 @@
 # Link Diver
  
-Link Diver is a chrome extension to speed up understanding the links that can be extracted from web pages, which is a complicated task in modern websites that make heavy use of anchoring and javascript in a sophisticated layout. The main goal is to make it easier for a human to “dive” into web sites just like a web crawler. This should greatly help to efficiently identify patterns in outlinks, problematic URLs, and in general the path that a hypothetical web spider would follow through a website.
+Link Diver is a chrome extension to speed up understanding the links that can be extracted from web pages, which is a complicated task in modern websites that make heavy use of anchoring and JavaScript in a sophisticated layout. The main goal is to make it easier for a human to “dive” into web sites just like a web crawler. This should greatly help to efficiently identify patterns in outlinks, problematic URLs, and in general the path that a hypothetical web spider would follow through a website.
  
 # Installation Instructions
  
@@ -17,7 +17,7 @@ For installation instruction please refer to the latest release which can be fou
 npm install -g @angular/cli
 ```
 
-3. On the project directory, install all project dependencies using npm
+3. In the project directory, install all project dependencies using npm
 
 ```
 npm install @types/chrome
@@ -34,8 +34,8 @@ ng build
 
 5. There will be a new directory under `dist` which can be used to install the extension to chrome. 
 
-- On Chrome, type `chrome://extensiones` in the omnibox to get to the extensions page.
-- Turn on Develepor Mode in the top right corner
+- On Chrome, type `chrome://extensions` in the omnibox to get to the extensions page.
+- Turn on Developer mode in the top right corner
 - Click on Load Unpacked in the top left corner
 - Select the `angular-link-diver` directory inside of the `dist` directory as the directory you would like to unpack.
 
@@ -58,7 +58,7 @@ In addition to viewing all of the links available on a page, you can expand each
  
 On top of displaying each link to you, the Link Diver will send http get requests and display the status code and content type of the response for each link that it collects. Please note that to not overburden the network, these results will come in in batches. Because of this the status code and content type attributes may take a while to appear for every link. If a link has not received a response yet it will simply not display a status code or content type.
  
-By default you need to click on the fetch links button to start the fetching process, but if you would like this process to hasppen automatically when you open the extension, you can toggle that setting in the additional settings menu which can be accessed by clicking the three dots below the filter button. 
+By default you need to click on the fetch links button to start the fetching process, but if you would like this process to happen automatically when you open the extension, you can toggle that setting in the additional settings menu which can be accessed by clicking the three dots below the filter button.
 
 ## Filtering
  
@@ -70,10 +70,10 @@ If you are only interested in filtering by a regular expression, simply write yo
 To filter links by one of (or a combination of) their metadata attributes, you can use a similar format. Each metadata attribute has it's own modifier which are listed below. Simply write the modifier of the metadata attribute you want to filter by, followed by a comma and the value you want. For example if I wanted to filter for links coming from an anchor tag, I would type:
 > `tag:A`
 
-To use a combination of these filtering arguments simply seperate the arguments with a space. For example to filter for links that are not visible and had a successful status code in combination with a regular expression you could do:
+To use a combination of these filtering arguments simply separate the arguments with a space. For example to filter for links that are not visible and had a successful status code in combination with a regular expression you could do:
 > `regexp:^https://www[.]google[.]com visible:false status_ok:true`
  
-The following are all of the modifieres you can use to filter:
+The following are all of the modifiers you can use to filter:
  
 - `regexp` (Regular Expression)
 - `host` (Host)
@@ -81,7 +81,7 @@ The following are all of the modifieres you can use to filter:
 - `tag` (Tag Source)
 - `content_type` (Content Type)
 - `status_code` (Status Code)
-- `status_ok` (Whether or not the status code is indicative of a succes or an error)
+- `status_ok` (Whether or not the status code is indicative of a success or an error)
  
 Please note that to filter by host uses a regular expression to match your input to the links' host, so you do not have to write out the full host.
 
@@ -93,7 +93,7 @@ But if you only wanted png images you could write out the full content type inst
 
 ## Negation
 
-In addition to filtering for all of the criteria listed above, you can alos filter for links that don't match a given critera. To do this simply prepend the 'not:' modifier in front of the filtering argument. For example to filter for links that do not come from an anchor tag, input the following:
+In addition to filtering for all of the criteria listed above, you can also filter for links that don't match a given criteria. To do this simply prepend the 'not:' modifier in front of the filtering argument. For example to filter for links that do not come from an anchor tag, input the following:
 > `not:tag:a`
 
 As another example to filter for links that do not contain a match for the regular expression `github[.]com`, you would input:
@@ -132,7 +132,7 @@ The four options for sorting groups are listed below.
 
 ### Group by Rewrite Rule
 
-For links that all have a similar form, you can use a custom rewrite rule to group the links by the capture groups of a custom regular expression. To use this feature, indicate which regular expression you would like to use by prepending it with the `regexp:` modifier within the gouping brackets. For example, assuming the links of interest take the form `https://www.ecommerce.com/product-id-[0-9]{10}/arg=[A-Za-z0-9]{5}`, you would enter the following to group by a rewrite based on that reggular expression:
+For links that all have a similar form, you can use a custom rewrite rule to group the links by the capture groups of a custom regular expression. To use this feature, indicate which regular expression you would like to use by prepending it with the `regexp:` modifier within the grouping brackets. For example, assuming the links of interest take the form `https://www.ecommerce.com/product-id-[0-9]{10}/arg=[A-Za-z0-9]{5}`, you would enter the following to group by a rewrite based on that regular expression:
 >`{ regexp:https://www.ecommerce.com/product-id-[0-9]{10}/arg=[A-Za-z0-9]{5} }`
 
 By default the links will be grouped based on the full matches to the regular expression, but if you wanted the rewrite to be based on a narrower capture group, you could add capture groups to the regular expression and refer to the capture groups with `$1`, `$2`, etc. Extending the example from above, you could do the following to group the links by an easier to view string:
